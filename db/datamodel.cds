@@ -7,9 +7,9 @@ context transaction {
 
     entity ocrHeader : cuid {
         
-        INVOICE_ID : String(50);
-        BP_ID : String(50);
-        DATE : String(12);
+        INVOICE_ID : String(50) @(title:'{i18n>INVOICE_ID}');
+        BP_ID : String(50) @(title:'{i18n>BP_ID}');
+        DATE : String(12) @(title:'{i18n>DATE}');
         Items : Composition of many ocrItems on Items.PARENT_KEY = $self;
     }
 

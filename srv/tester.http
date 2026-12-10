@@ -1,3 +1,6 @@
+###Get metadata
+http://localhost:4004/odata/v4/OcrService/$metadata?$format=json
+
 ###Get header 
 http://localhost:4004/odata/v4/OcrService/ocrHeader
 
