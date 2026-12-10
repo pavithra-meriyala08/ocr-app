@@ -1,0 +1,1 @@
+using OcrService as service from '../../srv/OcrService';
