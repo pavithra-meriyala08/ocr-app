@@ -1,0 +1,6 @@
+###Get header 
+http://localhost:4004/odata/v4/OcrService/ocrHeader
+
+
+###Get items
+http://localhost:4004/odata/v4/OcrService/ocrItems
