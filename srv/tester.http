@@ -4,3 +4,40 @@ http://localhost:4004/odata/v4/OcrService/ocrHeader
 
 ###Get items
 http://localhost:4004/odata/v4/OcrService/ocrItems
+
+
+###Create new header and item
+POST http://localhost:4004/odata/v4/OcrService/ocrHeader
+Content-Type: application/json
+
+{
+    "INVOICE_ID": "INV7",
+    "BP_ID": "HERTZUSD",
+    "DATE": "10/12/2026",
+    "Items" : [
+        {
+            "CURRENCY_code": "EUR",
+      "GROSS_AMOUNT": "1000.00",
+      "NET_AMOUNT": "800.00",
+      "TAX_AMOUNT": "200.00",
+      "ITEM_NO": 10,
+      "BOOKING_REF": "T123090201",
+      "VALUE_TYPE": "CAR_HIRE"
+        },
+        {
+
+            "CURRENCY_code": "EUR",
+      "GROSS_AMOUNT": "1000.00",
+      "NET_AMOUNT": "800.00",
+      "TAX_AMOUNT": "200.00",
+      "ITEM_NO": 10,
+      "BOOKING_REF": "T123090202",
+      "VALUE_TYPE": "CAR_HIRE"
+        }
+        
+    ]
+}
+
+###
+###Expand items
+http://localhost:4004/odata/v4/OcrService/ocrHeader/afffb5cd-b96f-413d-8500-d66ea100709d?$expand=Items
