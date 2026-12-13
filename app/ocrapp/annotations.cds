@@ -71,7 +71,11 @@ annotate service.ocrItems with @(
             Value: GROSS_AMOUNT
         },{
             $Type: 'UI.DataField',
-            Value: CURRENCY
+            Value: CURRENCY_code
+        },{
+            $Type: 'UI.DataField',
+            Value: estimatedVAT,
+            Label: 'Estimated VAT'
         }
     ],
     UI.HeaderInfo:{
@@ -113,7 +117,11 @@ annotate service.ocrItems with @(
             Value: TAX_AMOUNT
         },{
             $Type: 'UI.DataField',
-            Value: CURRENCY
+            Value: CURRENCY_code
+        },{
+            $Type: 'UI.DataField',
+            Value: estimatedVAT,
+            Label: 'Estimated VAT'
         }
     ]
 );
