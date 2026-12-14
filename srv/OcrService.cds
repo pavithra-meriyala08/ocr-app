@@ -5,5 +5,8 @@ service OcrService @(path: 'OcrService') {
     entity ocrItems as projection on transaction.ocrItems{
         *,
         virtual estimatedVAT: Decimal(10,2)
+    } 
+    actions{
+        action reconcile() returns ocrItems;
     };
 };

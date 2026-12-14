@@ -16,6 +16,13 @@ export class OcrService extends cds.ApplicationService { init() {
   this.after ('READ', ocrItems, async (ocrItems, req) => {
     console.log('After READ ocrItems', ocrItems)
   })
+  //this.on("", async(req) => {
+  //  try{
+
+  //  } catch (error){
+
+  //  }
+  //});
 
 
   return super.init()
