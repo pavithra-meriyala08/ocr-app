@@ -77,11 +77,21 @@ annotate service.ocrItems with @(
             Value: estimatedVAT,
             Label: 'Estimated VAT'
         },{
+            $Type: 'UI.DataField',
+            Value: POSTED,
+            Label: 'Posted'
+        },{
             $Type : 'UI.DataFieldForAction',
             Action: 'OcrService.reconcile',
             Label: 'Reconcile VAT',
             Inline: false
+        },{
+            $Type : 'UI.DataFieldForAction',
+            Action: 'OcrService.post',
+            Label: 'Post VAT',
+            Inline: false
         }
+
     ],
     UI.HeaderInfo:{
         TypeName: 'Invoice Item',

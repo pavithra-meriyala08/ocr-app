@@ -19,5 +19,6 @@ context transaction {
         VALUE_TYPE : String(50);
         PARENT_KEY : Association to ocrHeader;
         ESTIMATED_VAT : common.AmountT;
+        POSTED : Boolean;
     }
 }

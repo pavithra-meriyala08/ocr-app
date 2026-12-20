@@ -2,7 +2,7 @@ import cds from '@sap/cds'
 
 export class OcrService extends cds.ApplicationService { init() {
 
-  const { ocrHeader, ocrItems } = cds.entities('OcrService')
+  const { ocrHeader, ocrItems, DocumentManage } = cds.entities('OcrService')
 
   this.before (['CREATE', 'UPDATE'], ocrHeader, async (req) => {
     console.log('Before CREATE/UPDATE ocrHeader', req.data)
@@ -24,6 +24,9 @@ export class OcrService extends cds.ApplicationService { init() {
   //  }
   //});
 
-
+  this.after ('READ', DocumentManage, async (DocumentManage, req) => {
+    console.log('After READ Documents', DocumentManage)
+  })
+  
   return super.init()
 }}
