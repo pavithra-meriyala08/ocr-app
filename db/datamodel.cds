@@ -18,5 +18,6 @@ context transaction {
         BOOKING_REF : String(15);
         VALUE_TYPE : String(50);
         PARENT_KEY : Association to ocrHeader;
+        ESTIMATED_VAT : common.AmountT;
     }
 }

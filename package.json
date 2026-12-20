@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/odata-v4": "^4.10.0",
+    "@sap-cloud-sdk/resilience": "^4",
     "@sap/cds": "^10"
   },
   "devDependencies": {
@@ -19,5 +23,13 @@
   ],
   "sapux": [
     "app/ocrapp"
-  ]
+  ],
+  "cds": {
+    "requires": {
+      "OP_CADOCUMENTMANAGE_0001": {
+        "kind": "odata",
+        "model": "srv/external/OP_CADOCUMENTMANAGE_0001"
+      }
+    }
+  }
 }

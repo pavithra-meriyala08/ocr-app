@@ -1,0 +1,4820 @@
+{
+ "meta": {
+  "creator": "cds-dk 10.2.1"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "OP_CADOCUMENTMANAGE_0001.SAP__Message": {
+   "kind": "type",
+   "@cds.external": true,
+   "elements": {
+    "code": {
+     "type": "cds.String",
+     "notNull": true
+    },
+    "message": {
+     "type": "cds.String",
+     "notNull": true
+    },
+    "target": {
+     "type": "cds.String"
+    },
+    "additionalTargets": {
+     "items": {
+      "type": "cds.String",
+      "notNull": true
+     }
+    },
+    "transition": {
+     "type": "cds.Boolean",
+     "notNull": true
+    },
+    "numericSeverity": {
+     "type": "cds.Integer",
+     "@odata.Type": "Edm.Byte",
+     "notNull": true
+    },
+    "longtextUrl": {
+     "type": "cds.String"
+    }
+   }
+  },
+  "OP_CADOCUMENTMANAGE_0001": {
+   "kind": "service",
+   "@cds.external": true,
+   "@CodeList.CurrencyCodes.Url": "../../../../default/iwbep/common/0001/$metadata",
+   "@CodeList.CurrencyCodes.CollectionPath": "Currencies",
+   "@CodeList.UnitsOfMeasure.Url": "../../../../default/iwbep/common/0001/$metadata",
+   "@CodeList.UnitsOfMeasure.CollectionPath": "UnitsOfMeasure",
+   "@Common.ApplyMultiUnitBehaviorForSortingAndFiltering": true,
+   "@Capabilities.FilterFunctions": [
+    "eq",
+    "ne",
+    "gt",
+    "ge",
+    "lt",
+    "le",
+    "and",
+    "or",
+    "contains",
+    "startswith",
+    "endswith",
+    "any",
+    "all"
+   ],
+   "@Capabilities.SupportedFormats": [
+    "application/json",
+    "application/pdf"
+   ],
+   "@PDF.Features.DocumentDescriptionReference": "../../../../default/iwbep/common/0001/$metadata",
+   "@PDF.Features.DocumentDescriptionCollection": "MyDocumentDescriptions",
+   "@PDF.Features.ArchiveFormat": true,
+   "@PDF.Features.Border": true,
+   "@PDF.Features.CoverPage": true,
+   "@PDF.Features.FitToPage": true,
+   "@PDF.Features.FontName": true,
+   "@PDF.Features.FontSize": true,
+   "@PDF.Features.HeaderFooter": true,
+   "@PDF.Features.IANATimezoneFormat": true,
+   "@PDF.Features.Margin": true,
+   "@PDF.Features.Padding": true,
+   "@PDF.Features.ResultSizeDefault": 20000,
+   "@PDF.Features.ResultSizeMaximum": 20000,
+   "@PDF.Features.Signature": true,
+   "@PDF.Features.TextDirectionLayout": true,
+   "@PDF.Features.Treeview": true,
+   "@PDF.Features.UploadToFileShare": true,
+   "@Capabilities.KeyAsSegmentSupported": true,
+   "@Capabilities.AsynchronousRequestsSupported": true
+  },
+  "OP_CADOCUMENTMANAGE_0001.BPItem": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "CADocumentNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Number",
+     "@Common.Heading": "Doc. No.",
+     "@Common.QuickInfo": "Number of a FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPBEL_KK"
+    },
+    "CARepetitionItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Repetition Item",
+     "@Common.Heading": "Rep",
+     "@Common.QuickInfo": "Repetition Item in FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPUPW_KK"
+    },
+    "CABPItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Item",
+     "@Common.Heading": "Itm",
+     "@Common.QuickInfo": "Item Number in FI-CA Document"
+    },
+    "CASubItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Subitem",
+     "@Common.Heading": "Sub",
+     "@Common.QuickInfo": "Subitem for a Partial Clearing in Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPUPZ_KK"
+    },
+    "CompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Company Code",
+     "@Common.Heading": "CoCd",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BUKRS"
+    },
+    "BusinessArea": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessArea",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Area"
+    },
+    "BusinessPlace": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPlace",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Place",
+     "@Common.Heading": "BusP",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FARP_BUPLA"
+    },
+    "Segment": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Segment",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Segment",
+     "@Common.QuickInfo": "Segment for Segmental Reporting"
+    },
+    "ProfitCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ProfitCenter",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Profit Center"
+    },
+    "Division": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Division",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Division",
+     "@Common.Heading": "Dv",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SPART"
+    },
+    "PersonnelNumber": {
+     "type": "cds.String",
+     "length": 8,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Personnel Number",
+     "@Common.Heading": "Pers.No.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PERNR_D"
+    },
+    "PartnerCompany": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Trading Partner",
+     "@Common.QuickInfo": "Company ID of Trading Partner",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FIS_RASSC"
+    },
+    "BusinessPartner": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Partner",
+     "@Common.Heading": "BPartner",
+     "@Common.QuickInfo": "Business Partner Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=GPART_KK"
+    },
+    "CAContract": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Contract",
+     "@Common.QuickInfo": "Reference Specifications from Contract",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VTREF_KK"
+    },
+    "CAProviderContractItemNumber": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Contract Item",
+     "@Common.QuickInfo": "Contract: Item Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VTPOS_KK"
+    },
+    "CAAdditionalContract": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Additional Reference",
+     "@Common.QuickInfo": "Additional Reference Information",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VTRE2_KK"
+    },
+    "ContractAccount": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Contract Account",
+     "@Common.Heading": "Ctrct Acct",
+     "@Common.QuickInfo": "Contract Account Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VKONT_KK"
+    },
+    "CASubApplication": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSubapplication",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Subapplication",
+     "@Common.QuickInfo": "Subapplication in Contract Accounts Receivable and Payable",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SUBAP_KK"
+    },
+    "AltvContractAcctForCollvBills": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Collective Bill Acct",
+     "@Common.Heading": "Coll.Bill Act",
+     "@Common.QuickInfo": "Alternative Contract Account for Collective Bills",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABWVK_KK"
+    },
+    "CAReconciliationAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "GeneralLedgerAccount",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "G/L Account",
+     "@Common.Heading": "G/L acct",
+     "@Common.QuickInfo": "General ledger account",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HKONT_KK"
+    },
+    "CAApplicationArea": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgApplicationArea",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Application Area",
+     "@Common.Heading": "ApArea",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=APPLK_KK"
+    },
+    "CAMainTransaction": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgMainTransaction",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Main Transaction",
+     "@Common.Heading": "MTrans",
+     "@Common.QuickInfo": "Main Transaction for Line Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HVORG_KK"
+    },
+    "CASubTransaction": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSubtransaction",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Subtransaction",
+     "@Common.Heading": "STrans",
+     "@Common.QuickInfo": "Subtransaction for Document Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TVORG_KK"
+    },
+    "CAAccountDeterminationCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgAccountDetnCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Account Determin. ID",
+     "@Common.Heading": "AD",
+     "@Common.QuickInfo": "Account Determination ID",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KOFIZ_KK"
+    },
+    "CADoubtfulOrValueAdjmtCode": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDbtflOrValAdjmtCode",
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Doubtful item",
+     "@Common.QuickInfo": "Doubtful Entry / Individual Value Adjustment",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=INFOZ_KK"
+    },
+    "CAAccountAssignmentCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgAccountAssignmentCat",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Acct Assignment Cat.",
+     "@Common.Heading": "AC",
+     "@Common.QuickInfo": "Account Assignment Category",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KONTT_KK"
+    },
+    "CAAccountAssignment": {
+     "type": "cds.String",
+     "length": 50,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Account Assignment",
+     "@Common.QuickInfo": "Account Assgt String for Application-Specific Account Assgts",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KONTL_KK"
+    },
+    "CADocumentType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocumentType",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Type",
+     "@Common.Heading": "DT",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BLART_KK"
+    },
+    "CAIsDownPaymentRequest": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Down Payment",
+     "@Common.Heading": "Dwn",
+     "@Common.QuickInfo": "Item is a Down Payment/Down Payment Request",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XANZA_KK"
+    },
+    "CAItemIsOnlyForSettlement": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Can Only Be Cleared",
+     "@Common.Heading": "RBl",
+     "@Common.QuickInfo": "Item Can Only Be Cleared",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VERKZ_KK"
+    },
+    "CAStatisticalItemCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgStatisticalItemCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Statistical key",
+     "@Common.Heading": "Stat. key",
+     "@Common.QuickInfo": "Type of statistical item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STAKZ_KK"
+    },
+    "CABPItemText": {
+     "type": "cds.String",
+     "length": 50,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Text",
+     "@Common.QuickInfo": "Item text",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPTXT_KK"
+    },
+    "CANumberOfRepetitionItems": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "No. of repetitions",
+     "@Common.Heading": "NRe",
+     "@Common.QuickInfo": "Number of repetition items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WHANG_KK"
+    },
+    "CARepetitionGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Repetition group",
+     "@Common.Heading": "RGr",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WHGRP_KK"
+    },
+    "CAStartDateOfBillingPeriod": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Billing Period From",
+     "@Common.Heading": "Billing Per.Frm",
+     "@Common.QuickInfo": "Lower Limit of Billing Period",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABRZU_KK"
+    },
+    "CAEndDateOfBillingPeriod": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Bill Period To",
+     "@Common.Heading": "Bill.Per. To",
+     "@Common.QuickInfo": "Upper Limit of the Billing Period",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABRZO_KK"
+    },
+    "CAGroupingCodeForBPItems": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Grouping key",
+     "@Common.Heading": "Grp",
+     "@Common.QuickInfo": "Grouping Key for Displaying Open Items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=GRKEY_KK"
+    },
+    "CAPeriodCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPeriodCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Period Key",
+     "@Common.Heading": "Per.",
+     "@Common.QuickInfo": "Key for Period Assignment",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PERSL_KK"
+    },
+    "CAChangeIsForbidden": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Change Lock",
+     "@Common.Heading": "L",
+     "@Common.QuickInfo": "Printing - No Changes Possible",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XAESP_KK"
+    },
+    "CAInterestCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgInterestCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Interest key",
+     "@Common.Heading": "IK",
+     "@Common.QuickInfo": "Interest Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=IKEY_KK"
+    },
+    "CARoundingItemCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgRoundingItemCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Rounding items",
+     "@Common.Heading": "RndUp",
+     "@Common.QuickInfo": "Type of Rounding Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RNDPS_KK"
+    },
+    "CAReceivingCountry": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Destination C/R",
+     "@Common.Heading": "Dest C/R",
+     "@Common.QuickInfo": "Destination Country/Region (for Tax Reports)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LANDL_KK"
+    },
+    "CAInternalPostingReasonCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgIntPostingReasonCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Int. Posting Reason",
+     "@Common.Heading": "PR",
+     "@Common.QuickInfo": "Reason for Automatic Creation of Posting"
+    },
+    "CAWorkflowCheckReason": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWorkflowCheckReason",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Check Reason",
+     "@Common.Heading": "CR",
+     "@Common.QuickInfo": "Check Reason for Workflows Acc. to Dual Control Principle",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=C4EYE_KK"
+    },
+    "CAWorkflowCheckProcess": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWorkflowCheckProcess",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Process",
+     "@Common.QuickInfo": "Editing Process to Be Confirmed"
+    },
+    "CANegativePostingControlCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgNgtvPostingCtrlCode",
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Negative Posting",
+     "@Common.Heading": "Negative Pstng",
+     "@Common.QuickInfo": "Control Field for Negative Posting"
+    },
+    "CAPartnerSettlementStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPrtnSettlementStatus",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Revenue Sharing",
+     "@Common.QuickInfo": "Status of Partner Settlement Using Billable Items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PTITM_KK"
+    },
+    "CAIsPartOfJointLiability": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Collab. Liability",
+     "@Common.Heading": "Collaborative Liability Item",
+     "@Common.QuickInfo": "Item Is Part of a Collaborative Liability",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PALIX_KK"
+    },
+    "CADocumentOriginCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocumentOriginCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Origin",
+     "@Common.Heading": "Origin",
+     "@Common.QuickInfo": "Document Origin Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HERKF_KK"
+    },
+    "CASubstituteDocumentNumber": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Substitute Document",
+     "@Common.QuickInfo": "Number of the Substitute FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABWBL_GFN_KK"
+    },
+    "CASubstituteDocumentCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSubstitDocCategory",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Doc.Cat.",
+     "@Common.Heading": "T",
+     "@Common.QuickInfo": "Category of Substitute Document in FI-CA",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABWTP_KK"
+    },
+    "CAStatisticalCodeOfOriginItem": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgOriglStstclItemCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Triggering Stat. Key",
+     "@Common.Heading": "T",
+     "@Common.QuickInfo": "Statistical Key of the Triggering Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ASTKZ_KK"
+    },
+    "CADocumentNumberOfOriginItem": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Triggering Document",
+     "@Common.Heading": "Trig. Doc.",
+     "@Common.QuickInfo": "Number of Triggering Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ASBLG_KK"
+    },
+    "CAReferenceDocument": {
+     "type": "cds.String",
+     "length": 16,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Ref. document number",
+     "@Common.Heading": "Reference",
+     "@Common.QuickInfo": "Reference document number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XBLNR_KK"
+    },
+    "DocumentDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Document Date",
+     "@Common.Heading": "Doc. Date",
+     "@Common.QuickInfo": "Document Date in Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BLDAT"
+    },
+    "CAPostingDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Posting Date",
+     "@Common.Heading": "Pstng Date",
+     "@Common.QuickInfo": "Posting Date in the Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BUDAT"
+    },
+    "CANetDueDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Net Due Date",
+     "@Common.Heading": "Due",
+     "@Common.QuickInfo": "Due date for net payment",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FAEDN_KK"
+    },
+    "CADeferralDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Deferral To",
+     "@Common.Heading": "Deferral",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STUDT_KK"
+    },
+    "TransactionCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Currency",
+     "@Common.Heading": "Crcy",
+     "@Common.QuickInfo": "Transaction Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BLWAE_KK"
+    },
+    "CompanyCodeCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Currency",
+     "@Common.Heading": "Crcy",
+     "@Common.QuickInfo": "Currency Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WAERS"
+    },
+    "AdditionalCurrency1": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsCurrency": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Currency",
+     "@Common.Heading": "Crcy",
+     "@Common.QuickInfo": "Currency Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WAERS"
+    },
+    "AdditionalCurrency2": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsCurrency": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Currency",
+     "@Common.Heading": "Crcy",
+     "@Common.QuickInfo": "Currency Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WAERS"
+    },
+    "CAExchangeRate": {
+     "type": "cds.Decimal",
+     "precision": 9,
+     "scale": 5,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Absolute Exchange Rate"
+    },
+    "ExchRateIsIndirectQuotation": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Exchange Rate Is Indirect Quotation"
+    },
+    "CAAmountInLocalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "CompanyCodeCurrency"
+     },
+     "@Common.Label": "Local Currency Amt",
+     "@Common.QuickInfo": "Amount In Local Currency With +/- Signs",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETRH_KK"
+    },
+    "CAAmountInTransactionCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Amount",
+     "@Common.QuickInfo": "Amount in Transaction Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETRW_KK"
+    },
+    "CAAmountInSecondCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "AdditionalCurrency1"
+     },
+     "@Common.Label": "Amount in LC 2",
+     "@Common.QuickInfo": "Amount in Second Parallel Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETR2_KK"
+    },
+    "CAAmountInThirdCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "AdditionalCurrency2"
+     },
+     "@Common.Label": "Amount in LC 3",
+     "@Common.QuickInfo": "Amount in Third Parallel Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETR3_KK"
+    },
+    "CACashDiscountDueDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Cash Discnt Due Date",
+     "@Common.Heading": "Disc. Due",
+     "@Common.QuickInfo": "Due Date for Cash Discount",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FAEDS_KK"
+    },
+    "CACashDiscountRate": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 3,
+     "notNull": true,
+     "@Common.Label": "Cash discount rate",
+     "@Common.Heading": "Discnt",
+     "@Common.QuickInfo": "Cash Discount Percentage Rate",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SKTPZ_KK"
+    },
+    "CAEligibleAmountForCshDiscount": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Discount Base",
+     "@Common.QuickInfo": "Amount Eligible for Cash Discount in Document Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SKFBT_GFN_KK"
+    },
+    "CACashDiscAmountInClearingCrcy": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAClearingCurrency"
+     },
+     "@Common.Label": "Discount / Surcharge",
+     "@Common.Heading": "Discount/Surcharge",
+     "@Common.QuickInfo": "Cash Discount Granted/Surcharge Levied in Clearing Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGSK_KK"
+    },
+    "TaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Code",
+     "@Common.QuickInfo": "Tax on Sales/Purchases Code",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FIS_MWSKZ"
+    },
+    "CASupplementaryTaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Supplementary Tax",
+     "@Common.Heading": "SuTax",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MWSZKZ_KK"
+    },
+    "CATaxAmountInLocalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "CompanyCodeCurrency"
+     },
+     "@Common.Label": "LC Tax Amount",
+     "@Common.QuickInfo": "Tax Amount in Local Currency With +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBETH_KK"
+    },
+    "CATaxAmountInTransCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Tax Amount",
+     "@Common.QuickInfo": "Tax Amount in Transaction Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBETW_KK"
+    },
+    "CATaxAmountInSecondCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "AdditionalCurrency1"
+     },
+     "@Common.Label": "Tax in Second LC",
+     "@Common.QuickInfo": "Tax Amount in Second Parallel Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBET2_KK"
+    },
+    "CATaxAmountInThirdCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "AdditionalCurrency2"
+     },
+     "@Common.Label": "Tax in Third LC",
+     "@Common.QuickInfo": "Tax Amount in Third Parallel Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBET3_KK"
+    },
+    "CADownPaymentTaxAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Account",
+     "@Common.Heading": "Tax Acct",
+     "@Common.QuickInfo": "Account for Posting Sales / Purchase Tax for Down Payments",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MWSKO_KK"
+    },
+    "CADownPaymentOffsetTaxAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Offset tax account",
+     "@Common.Heading": "Offset tax",
+     "@Common.QuickInfo": "Account for offsetting tax posting in down payments",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MWVKO_KK"
+    },
+    "TaxJurisdiction": {
+     "type": "cds.String",
+     "length": 15,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TaxJurisdiction",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Jurisdiction"
+    },
+    "CATaxDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Tax Date",
+     "@Common.QuickInfo": "Decisive Date for Calculating Taxes",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TXDAT_KK"
+    },
+    "WithholdingTaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "WithholdingTaxCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Withholding Tax Code"
+    },
+    "CAWithholdingTaxSupplement": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWhldgTaxSupplement",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "WHT Supplement",
+     "@Common.Heading": "Withholding Tax Supplement",
+     "@Common.QuickInfo": "Withholding Tax Supplement",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=QSSEW_GFN_KK"
+    },
+    "CAWithholdingTaxCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWithholdingTaxCat",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "WHT Item Category",
+     "@Common.QuickInfo": "Line Item Category From Withholding Tax View"
+    },
+    "CABaseAmountForWithholdingTax": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Tax Base Amount",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=QSSHB_KK"
+    },
+    "CAWithholdingTaxAmount": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "WHT Amount",
+     "@Common.QuickInfo": "Withholding Tax Amount (in Document Currency)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=QBSHB_GFN_KK"
+    },
+    "CAWithholdingTaxPercentage": {
+     "type": "cds.String",
+     "length": 7,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Withholding Tax Pct",
+     "@Common.QuickInfo": "Withholding Tax Percentage",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=QSPRZ_KK"
+    },
+    "WithholdingTaxCertificate": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "WHT Certificate",
+     "@Common.Heading": "Withholding Tax Certificate",
+     "@Common.QuickInfo": "Withholding Tax Certificate"
+    },
+    "CAOtherTaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgOtherTaxCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Other Tax Code",
+     "@Common.QuickInfo": "Tax Code for Other Taxes",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STRKZ_GFN_KK"
+    },
+    "CAGroupingCodeForTaxItems": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Group",
+     "@Common.QuickInfo": "Grouping Key for Tax Items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TXGRP_KK"
+    },
+    "CATaxPortionInLocalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "CompanyCodeCurrency"
+     },
+     "@Common.Label": "Tax Portion in LC",
+     "@Common.Heading": "Tax Portion LC",
+     "@Common.QuickInfo": "Tax Portion in FI-CA Local Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SCTAX_GFN_KK"
+    },
+    "CATaxPortionInTransCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Tax Portion",
+     "@Common.QuickInfo": "Tax Portion in Document Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STTAX_KK"
+    },
+    "CATaxIsCalculatedExternally": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Tax by Document",
+     "@Common.Heading": "Tax by Doc",
+     "@Common.QuickInfo": "Tax on Sales/Purchases Was Calculated by Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XUSTPD_KK"
+    },
+    "CAPaymentMethod": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPaymentMethod",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Payment Method",
+     "@Common.Heading": "Payt Meth.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PYMET_KK"
+    },
+    "CAPaymentCompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Paying Company Code",
+     "@Common.QuickInfo": "Company Code for Automatic Payment Transactions",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PYBUK_KK"
+    },
+    "CAGroupingForPayment": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Payment Grouping",
+     "@Common.Heading": "Pymt Gpg",
+     "@Common.QuickInfo": "Grouping field for automatic payments",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PYGRP_KK"
+    },
+    "CAPaymentSpecificationCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPaytSpecCategory",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Specification Cat.",
+     "@Common.Heading": "Cat",
+     "@Common.QuickInfo": "Category of Payment Specification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PDTYP_KK"
+    },
+    "CAClearingStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgClearingStatus",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Status",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGST_KK"
+    },
+    "CAClearingDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Clearing Date",
+     "@Common.Heading": "Clear.Date",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGDT_KK"
+    },
+    "CAClearingDocumentNumber": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Document",
+     "@Common.Heading": "Clear.Doc.",
+     "@Common.QuickInfo": "Clearing Document or Printed Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGBL_KK"
+    },
+    "CAPostingDateOfClearingDoc": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Clearing Post. Date",
+     "@Common.Heading": "Cl.PostDte",
+     "@Common.QuickInfo": "Clearing Document Posting Date",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGBD_KK"
+    },
+    "CAClearingReason": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgClearingReason",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Reason",
+     "@Common.Heading": "CR",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGRD_KK"
+    },
+    "CAClearingCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Currency",
+     "@Common.Heading": "ClCur",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGWA_KK"
+    },
+    "CAClearingAmountInClearingCrcy": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAClearingCurrency"
+     },
+     "@Common.Label": "Clearing Amount",
+     "@Common.Heading": "ClAmt",
+     "@Common.QuickInfo": "Clearing amount in clearing currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGBT_KK"
+    },
+    "CATaxAmountInClearingCrcy": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAClearingCurrency"
+     },
+     "@Common.Label": "Tax Amt in Cl. Crcy",
+     "@Common.Heading": "Tax Amt in Cl.Crcy",
+     "@Common.QuickInfo": "Tax Amount in Clearing Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGBS_KK"
+    },
+    "CAValueDateForClearing": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Clearing Value Date",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGVD_KK"
+    },
+    "CAClearingRestrictionCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgClearingRstrcnCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Restriction",
+     "@Common.Heading": "Restrict.",
+     "@Common.QuickInfo": "Clearing restriction",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGRS_KK"
+    },
+    "CAClearingPostingIsReset": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Reset Clearing",
+     "@Common.QuickInfo": "Clearing posting reversed"
+    },
+    "CAItemIsWithdrawn": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Canceled",
+     "@Common.Heading": "C",
+     "@Common.QuickInfo": "Item Canceled",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGOB_KK"
+    },
+    "CAItemIsExcludedFromDunning": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Cannot Be Dunned",
+     "@Common.QuickInfo": "Exclude Item from Dunning Run",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XMANL_KK"
+    },
+    "CADunningProcedure": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDunningProcedure",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Dunning Procedure",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MAHNV_KK"
+    },
+    "CAGrpgCodeForTransfToCollAgcy": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Collection item",
+     "@Common.Heading": "ColItm",
+     "@Common.QuickInfo": "Collection Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=INKPS_KK"
+    },
+    "CAIsIncludedInCollectionCase": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Collection Case",
+     "@Common.QuickInfo": "Item Is Included in Collection Case",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XCOLC_KK"
+    },
+    "CashPlanningGroup": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Planning Group",
+     "@Common.Heading": "Plan. grp",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FDGRP_KK"
+    },
+    "PlanningLevel": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CashFlowPlanningLevel",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Planning Level",
+     "@Common.Heading": "Level",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FDLEV"
+    },
+    "CAAdditionalDaysForCashMgmt": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Cash Mgmt Extra Days",
+     "@Common.Heading": "ED",
+     "@Common.QuickInfo": "Cash Management Extra Days",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FDZTG_KK"
+    },
+    "PlannedAmtInTransactionCrcy": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Plnd Amt Trans. Crcy",
+     "@Common.Heading": "Planned Amt in Transaction Crcy",
+     "@Common.QuickInfo": "Planned Amount in Transaction Currency"
+    },
+    "CAAltvBPForPayment": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Partner for Payment",
+     "@Common.QuickInfo": "Alternative Business Partner for Payments",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EMGPA_KK"
+    },
+    "CABankOfAltvBPForPayment": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Bank Details",
+     "@Common.Heading": "BDID",
+     "@Common.QuickInfo": "Bank Details ID of Payee",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EMBVT_KK"
+    },
+    "CAAddressOfAltvBPForPayment": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Address Number",
+     "@Common.Heading": "Addr. No.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_ADDRNUM"
+    },
+    "CACardOfAltvBPForPayment": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Card ID",
+     "@Common.Heading": "CardID",
+     "@Common.QuickInfo": "Alternative Payment Card ID in Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EMCRD_KK"
+    },
+    "CAGLPostingCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "G/L Currency",
+     "@Common.QuickInfo": "Update Currency for General Ledger Transaction Figures",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PSWSL_KK"
+    },
+    "CAGLPostingAmount": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAGLPostingCurrency"
+     },
+     "@Common.Label": "General Ledger Amt",
+     "@Common.QuickInfo": "Amount for Updating in General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PSWBT_KK"
+    },
+    "CAGLPostingTaxAmount": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAGLPostingCurrency"
+     },
+     "@Common.Label": "G/L Tax Amount",
+     "@Common.QuickInfo": "Tax Amount for Update in General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PSWTX_KK"
+    },
+    "CAIsSeparateLineItemInGL": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Line item",
+     "@Common.Heading": "Item",
+     "@Common.QuickInfo": "Create Line Item in General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XEIPH_KK"
+    },
+    "CAIsCashFlowItem": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Cash Flow",
+     "@Common.QuickInfo": "Document Contains Assignments from Cash Flows",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XCSHA_KK"
+    },
+    "CACashFlowAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Cash Flow Acct",
+     "@Common.Heading": "Account for Cash Flow Analysis",
+     "@Common.QuickInfo": "Originating Account in Cash Flow Anlaysis",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=REACC_KK"
+    },
+    "CACashFlowCompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Cash Flow CoCd",
+     "@Common.Heading": "Partner CoCd - Cash Flow",
+     "@Common.QuickInfo": "Partner Company Code for Cash Flow Analysis",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=REBUK_KK"
+    },
+    "CAPaymentPreNotificationCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPaymentPreNotifCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Payment Order",
+     "@Common.Heading": "Payt Order",
+     "@Common.QuickInfo": "Item Included in a Payment Order",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XPYOR_KK"
+    },
+    "CASEPAPreNotificationNumber": {
+     "type": "cds.String",
+     "length": 16,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Pre-Notification",
+     "@Common.Heading": "Pre-Notif.",
+     "@Common.QuickInfo": "Number of Debit Memo Notification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PNNUM_KK"
+    },
+    "CASEPAPreNotifOriginCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSEPAPreNotifOrignCd",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Mandate Origin",
+     "@Common.Heading": "Origin",
+     "@Common.QuickInfo": "Origin of Direct Debit Pre-Notification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PNHKF_KK"
+    },
+    "CASEPAPreNotifExecutionDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Executed On",
+     "@Common.Heading": "Exec.Date",
+     "@Common.QuickInfo": "Date of Execution of Direct Debit Pre-Notifcation",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PNEXD_KK"
+    },
+    "CASEPAPreNotificationRqmtCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSEPAPreNotifRqmtCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Requirement",
+     "@Common.QuickInfo": "Necessity of a Notification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PNCTR_KK"
+    },
+    "CARevenueDistrFinalRecipient": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Final Recipient",
+     "@Common.Heading": "Final Rec.",
+     "@Common.QuickInfo": "Contract Account of Final Recipient",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FINRE_KK"
+    },
+    "CARevenueDistrCurrentStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgRevnDistrStatus",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Curr. Distrib. Stat.",
+     "@Common.Heading": "CStat",
+     "@Common.QuickInfo": "Current Distribution Status",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RDSTA_KK"
+    },
+    "CARevenueDistrLastStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgRevnDistrStatus",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Last Distrib. Status",
+     "@Common.Heading": "LStat",
+     "@Common.QuickInfo": "Last Distribution Status Reported",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RDSTB_KK"
+    },
+    "CACurrentFactoringStatusOfRbl": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgFactoringRblStatus",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Receivable Status",
+     "@Common.Heading": "Current Status of Receivable",
+     "@Common.QuickInfo": "Factoring: Current Status of Receivable",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FASTA_KK"
+    },
+    "CAFactoringCheckStsForClrgInfo": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgFctrngClrgChkStatus",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Check Status",
+     "@Common.QuickInfo": "Factoring: Check Status for Clearing Information",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PASTA_KK"
+    },
+    "SEPAMandateCAInternalID": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Mandate Reference",
+     "@Common.Heading": "Mand.",
+     "@Common.QuickInfo": "Mandate Identifier",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EMMND_KK"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "OP_CADOCUMENTMANAGE_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_BPItemBusLock": {
+     "type": "cds.Composition",
+     "target": "OP_CADOCUMENTMANAGE_0001.BPItemBusLock",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "_BPItemBusLock",
+        "_BPItem"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ],
+     "@Common.Composition": true
+    },
+    "_DocHeader": {
+     "type": "cds.Association",
+     "target": "OP_CADOCUMENTMANAGE_0001.DocumentHeader",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_DocHeader",
+        "CADocumentNumber"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "CADocumentNumber"
+       ]
+      }
+     ]
+    }
+   },
+   "@Common.Label": "Document Business Partner Item",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.NavigationRestrictions.RestrictedProperties": [
+    {
+     "NavigationProperty": {
+      "=": "_BPItemBusLock"
+     },
+     "InsertRestrictions": {
+      "Insertable": true
+     }
+    }
+   ],
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.UpdateRestrictions.DeltaUpdateSupported": true,
+   "@Capabilities.UpdateRestrictions.NonUpdatableProperties": [
+    "CompanyCode",
+    "BusinessArea",
+    "BusinessPlace",
+    "Segment",
+    "ProfitCenter",
+    "Division",
+    "PersonnelNumber",
+    "PartnerCompany",
+    "BusinessPartner",
+    "CAContract",
+    "CAProviderContractItemNumber",
+    "CAAdditionalContract",
+    "ContractAccount",
+    "CASubApplication",
+    "AltvContractAcctForCollvBills",
+    "CAReconciliationAccount",
+    "CAApplicationArea",
+    "CAMainTransaction",
+    "CASubTransaction",
+    "CAAccountDeterminationCode",
+    "CADoubtfulOrValueAdjmtCode",
+    "CAAccountAssignmentCategory",
+    "CAAccountAssignment",
+    "CADocumentType",
+    "CAIsDownPaymentRequest",
+    "CAItemIsOnlyForSettlement",
+    "CAStatisticalItemCode",
+    "CABPItemText",
+    "CANumberOfRepetitionItems",
+    "CARepetitionGroup",
+    "CAStartDateOfBillingPeriod",
+    "CAEndDateOfBillingPeriod",
+    "CAGroupingCodeForBPItems",
+    "CAPeriodCode",
+    "CAChangeIsForbidden",
+    "CAInterestCode",
+    "CARoundingItemCode",
+    "CAReceivingCountry",
+    "CAInternalPostingReasonCode",
+    "CAWorkflowCheckReason",
+    "CAWorkflowCheckProcess",
+    "CANegativePostingControlCode",
+    "CAPartnerSettlementStatus",
+    "CAIsPartOfJointLiability",
+    "CASubstituteDocumentNumber",
+    "CASubstituteDocumentCategory",
+    "CAStatisticalCodeOfOriginItem",
+    "CADocumentNumberOfOriginItem",
+    "CAReferenceDocument",
+    "DocumentDate",
+    "CAPostingDate",
+    "TransactionCurrency",
+    "CompanyCodeCurrency",
+    "AdditionalCurrency1",
+    "AdditionalCurrency2",
+    "CAExchangeRate",
+    "ExchRateIsIndirectQuotation",
+    "CAAmountInLocalCurrency",
+    "CAAmountInTransactionCurrency",
+    "CAAmountInSecondCurrency",
+    "CAAmountInThirdCurrency",
+    "CAEligibleAmountForCshDiscount",
+    "CACashDiscAmountInClearingCrcy",
+    "TaxCode",
+    "CASupplementaryTaxCode",
+    "CATaxAmountInLocalCurrency",
+    "CATaxAmountInTransCurrency",
+    "CATaxAmountInSecondCurrency",
+    "CATaxAmountInThirdCurrency",
+    "CADownPaymentTaxAccount",
+    "CADownPaymentOffsetTaxAccount",
+    "TaxJurisdiction",
+    "CATaxDate",
+    "WithholdingTaxCode",
+    "CAWithholdingTaxSupplement",
+    "CAWithholdingTaxCategory",
+    "CABaseAmountForWithholdingTax",
+    "CAWithholdingTaxAmount",
+    "CAWithholdingTaxPercentage",
+    "WithholdingTaxCertificate",
+    "CAOtherTaxCode",
+    "CAGroupingCodeForTaxItems",
+    "CATaxPortionInLocalCurrency",
+    "CATaxPortionInTransCurrency",
+    "CATaxIsCalculatedExternally",
+    "CAPaymentCompanyCode",
+    "CAPaymentSpecificationCategory",
+    "CAClearingStatus",
+    "CAClearingDate",
+    "CAClearingDocumentNumber",
+    "CAPostingDateOfClearingDoc",
+    "CAClearingReason",
+    "CAClearingCurrency",
+    "CAClearingAmountInClearingCrcy",
+    "CATaxAmountInClearingCrcy",
+    "CAValueDateForClearing",
+    "CAClearingRestrictionCode",
+    "CAClearingPostingIsReset",
+    "CAItemIsWithdrawn",
+    "CAItemIsExcludedFromDunning",
+    "CAGrpgCodeForTransfToCollAgcy",
+    "CAIsIncludedInCollectionCase",
+    "CashPlanningGroup",
+    "PlanningLevel",
+    "CAAdditionalDaysForCashMgmt",
+    "PlannedAmtInTransactionCrcy",
+    "CAAddressOfAltvBPForPayment",
+    "CAGLPostingCurrency",
+    "CAGLPostingAmount",
+    "CAGLPostingTaxAmount",
+    "CAIsSeparateLineItemInGL",
+    "CAIsCashFlowItem",
+    "CACashFlowAccount",
+    "CACashFlowCompanyCode",
+    "CAPaymentPreNotificationCode",
+    "CASEPAPreNotificationNumber",
+    "CASEPAPreNotifOriginCode",
+    "CASEPAPreNotifExecutionDate",
+    "CASEPAPreNotificationRqmtCode",
+    "CARevenueDistrFinalRecipient",
+    "CARevenueDistrCurrentStatus",
+    "CARevenueDistrLastStatus",
+    "CACurrentFactoringStatusOfRbl",
+    "CAFactoringCheckStsForClrgInfo"
+   ],
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_BPItemBusLock",
+    "_DocHeader"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Capabilities.DeepUpdateSupport.ContentIDSupported": true,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "CAAmountInLocalCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAAmountInTransactionCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAAmountInSecondCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAAmountInThirdCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAEligibleAmountForCshDiscount"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CACashDiscAmountInClearingCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInLocalCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInTransCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInSecondCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInThirdCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CABaseAmountForWithholdingTax"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAWithholdingTaxAmount"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxPortionInLocalCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxPortionInTransCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAClearingAmountInClearingCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInClearingCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "PlannedAmtInTransactionCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAGLPostingAmount"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAGLPostingTaxAmount"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  },
+  "OP_CADOCUMENTMANAGE_0001.BPItemBusLock": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "CADocumentNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Number",
+     "@Common.Heading": "Doc. No.",
+     "@Common.QuickInfo": "Number of a FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPBEL_KK"
+    },
+    "CARepetitionItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Repetition Item",
+     "@Common.Heading": "Rep",
+     "@Common.QuickInfo": "Repetition Item in FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPUPW_KK"
+    },
+    "CABPItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Item",
+     "@Common.Heading": "Itm",
+     "@Common.QuickInfo": "Item Number in FI-CA Document"
+    },
+    "CASubItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Subitem",
+     "@Common.Heading": "Sub",
+     "@Common.QuickInfo": "Subitem for a Partial Clearing in Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPUPZ_KK"
+    },
+    "CABusinessProcess": {
+     "key": true,
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgBusinessProcess",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Process",
+     "@Common.QuickInfo": "Process Code (Example: Dunning, Payment)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PROID_KK"
+    },
+    "CABusinessLockReason": {
+     "key": true,
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgBusinessLockReason",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Lock Reason",
+     "@Common.Heading": "Lock Reasn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LOCKR_KK"
+    },
+    "CABusinessLockValidFrom": {
+     "key": true,
+     "type": "cds.Date",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "From",
+     "@Common.QuickInfo": "Lock valid from",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FDATE_KK"
+    },
+    "CABusinessLockValidTo": {
+     "key": true,
+     "type": "cds.Date",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "To",
+     "@Common.QuickInfo": "Lock valid to",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TDATE_KK"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "OP_CADOCUMENTMANAGE_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_BPItem": {
+     "type": "cds.Association",
+     "target": "OP_CADOCUMENTMANAGE_0001.BPItem",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_BPItem",
+        "CASubItemNumber"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "CASubItemNumber"
+       ]
+      }
+     ]
+    },
+    "_DocHeader": {
+     "type": "cds.Association",
+     "target": "OP_CADOCUMENTMANAGE_0001.DocumentHeader",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    }
+   },
+   "@Common.Label": "Document Bus.Part. Item Business Lock",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.RequiredProperties": [
+    "CABusinessProcess",
+    "CABusinessLockReason",
+    "CABusinessLockValidFrom",
+    "CABusinessLockValidTo"
+   ],
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableProperties": [
+    "CABusinessProcess",
+    "CABusinessLockReason",
+    "CABusinessLockValidFrom",
+    "CABusinessLockValidTo"
+   ],
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_BPItem",
+    "_DocHeader"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true
+  },
+  "OP_CADOCUMENTMANAGE_0001.BPItemLogical": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "CADocumentNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Number",
+     "@Common.Heading": "Doc. No.",
+     "@Common.QuickInfo": "Number of a FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPBEL_KK"
+    },
+    "CARepetitionItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Repetition Item",
+     "@Common.Heading": "Rep",
+     "@Common.QuickInfo": "Repetition Item in FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPUPW_KK"
+    },
+    "CABPItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Item",
+     "@Common.Heading": "Itm",
+     "@Common.QuickInfo": "Item Number in FI-CA Document"
+    },
+    "CASubItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Subitem",
+     "@Common.Heading": "Sub",
+     "@Common.QuickInfo": "Subitem for a Partial Clearing in Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPUPZ_KK"
+    },
+    "CompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Company Code",
+     "@Common.Heading": "CoCd",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BUKRS"
+    },
+    "BusinessArea": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessArea",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Area"
+    },
+    "BusinessPlace": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPlace",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Place",
+     "@Common.Heading": "BusP",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FARP_BUPLA"
+    },
+    "Segment": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Segment",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Segment",
+     "@Common.QuickInfo": "Segment for Segmental Reporting"
+    },
+    "ProfitCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ProfitCenter",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Profit Center"
+    },
+    "Division": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Division",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Division",
+     "@Common.Heading": "Dv",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SPART"
+    },
+    "PersonnelNumber": {
+     "type": "cds.String",
+     "length": 8,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Personnel Number",
+     "@Common.Heading": "Pers.No.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PERNR_D"
+    },
+    "PartnerCompany": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Trading Partner",
+     "@Common.QuickInfo": "Company ID of Trading Partner",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FIS_RASSC"
+    },
+    "BusinessPartner": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Partner",
+     "@Common.Heading": "BPartner",
+     "@Common.QuickInfo": "Business Partner Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=GPART_KK"
+    },
+    "CAContract": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Contract",
+     "@Common.QuickInfo": "Reference Specifications from Contract",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VTREF_KK"
+    },
+    "CAProviderContractItemNumber": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Contract Item",
+     "@Common.QuickInfo": "Contract: Item Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VTPOS_KK"
+    },
+    "CAAdditionalContract": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Additional Reference",
+     "@Common.QuickInfo": "Additional Reference Information",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VTRE2_KK"
+    },
+    "ContractAccount": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Contract Account",
+     "@Common.Heading": "Ctrct Acct",
+     "@Common.QuickInfo": "Contract Account Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VKONT_KK"
+    },
+    "CASubApplication": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSubapplication",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Subapplication",
+     "@Common.QuickInfo": "Subapplication in Contract Accounts Receivable and Payable",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SUBAP_KK"
+    },
+    "AltvContractAcctForCollvBills": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Collective Bill Acct",
+     "@Common.Heading": "Coll.Bill Act",
+     "@Common.QuickInfo": "Alternative Contract Account for Collective Bills",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABWVK_KK"
+    },
+    "CAReconciliationAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "GeneralLedgerAccount",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "G/L Account",
+     "@Common.Heading": "G/L acct",
+     "@Common.QuickInfo": "General ledger account",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HKONT_KK"
+    },
+    "CAApplicationArea": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgApplicationArea",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Application Area",
+     "@Common.Heading": "ApArea",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=APPLK_KK"
+    },
+    "CAMainTransaction": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgMainTransaction",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Main Transaction",
+     "@Common.Heading": "MTrans",
+     "@Common.QuickInfo": "Main Transaction for Line Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HVORG_KK"
+    },
+    "CASubTransaction": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSubtransaction",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Subtransaction",
+     "@Common.Heading": "STrans",
+     "@Common.QuickInfo": "Subtransaction for Document Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TVORG_KK"
+    },
+    "CAAccountDeterminationCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgAccountDetnCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Account Determin. ID",
+     "@Common.Heading": "AD",
+     "@Common.QuickInfo": "Account Determination ID",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KOFIZ_KK"
+    },
+    "CADoubtfulOrValueAdjmtCode": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDbtflOrValAdjmtCode",
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Doubtful item",
+     "@Common.QuickInfo": "Doubtful Entry / Individual Value Adjustment",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=INFOZ_KK"
+    },
+    "CAAccountAssignmentCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgAccountAssignmentCat",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Acct Assignment Cat.",
+     "@Common.Heading": "AC",
+     "@Common.QuickInfo": "Account Assignment Category",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KONTT_KK"
+    },
+    "CAAccountAssignment": {
+     "type": "cds.String",
+     "length": 50,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Account Assignment",
+     "@Common.QuickInfo": "Account Assgt String for Application-Specific Account Assgts",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KONTL_KK"
+    },
+    "CADocumentType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocumentType",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Type",
+     "@Common.Heading": "DT",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BLART_KK"
+    },
+    "CAIsDownPaymentRequest": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Down Payment",
+     "@Common.Heading": "Dwn",
+     "@Common.QuickInfo": "Item is a Down Payment/Down Payment Request",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XANZA_KK"
+    },
+    "CAItemIsOnlyForSettlement": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Can Only Be Cleared",
+     "@Common.Heading": "RBl",
+     "@Common.QuickInfo": "Item Can Only Be Cleared",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VERKZ_KK"
+    },
+    "CAStatisticalItemCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgStatisticalItemCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Statistical key",
+     "@Common.Heading": "Stat. key",
+     "@Common.QuickInfo": "Type of statistical item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STAKZ_KK"
+    },
+    "CABPItemText": {
+     "type": "cds.String",
+     "length": 50,
+     "notNull": true,
+     "@Common.Label": "Text",
+     "@Common.QuickInfo": "Item text",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPTXT_KK"
+    },
+    "CANumberOfRepetitionItems": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "No. of repetitions",
+     "@Common.Heading": "NRe",
+     "@Common.QuickInfo": "Number of repetition items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WHANG_KK"
+    },
+    "CARepetitionGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Repetition group",
+     "@Common.Heading": "RGr",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WHGRP_KK"
+    },
+    "CAStartDateOfBillingPeriod": {
+     "type": "cds.Date",
+     "@Common.Label": "Billing Period From",
+     "@Common.Heading": "Billing Per.Frm",
+     "@Common.QuickInfo": "Lower Limit of Billing Period",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABRZU_KK"
+    },
+    "CAEndDateOfBillingPeriod": {
+     "type": "cds.Date",
+     "@Common.Label": "Bill Period To",
+     "@Common.Heading": "Bill.Per. To",
+     "@Common.QuickInfo": "Upper Limit of the Billing Period",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABRZO_KK"
+    },
+    "CAGroupingCodeForBPItems": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Grouping key",
+     "@Common.Heading": "Grp",
+     "@Common.QuickInfo": "Grouping Key for Displaying Open Items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=GRKEY_KK"
+    },
+    "CAPeriodCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPeriodCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Period Key",
+     "@Common.Heading": "Per.",
+     "@Common.QuickInfo": "Key for Period Assignment",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PERSL_KK"
+    },
+    "CAChangeIsForbidden": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Change Lock",
+     "@Common.Heading": "L",
+     "@Common.QuickInfo": "Printing - No Changes Possible",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XAESP_KK"
+    },
+    "CAInterestCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgInterestCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Interest key",
+     "@Common.Heading": "IK",
+     "@Common.QuickInfo": "Interest Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=IKEY_KK"
+    },
+    "CARoundingItemCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgRoundingItemCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Rounding items",
+     "@Common.Heading": "RndUp",
+     "@Common.QuickInfo": "Type of Rounding Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RNDPS_KK"
+    },
+    "CAReceivingCountry": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Destination C/R",
+     "@Common.Heading": "Dest C/R",
+     "@Common.QuickInfo": "Destination Country/Region (for Tax Reports)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=LANDL_KK"
+    },
+    "CAInternalPostingReasonCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgIntPostingReasonCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Int. Posting Reason",
+     "@Common.Heading": "PR",
+     "@Common.QuickInfo": "Reason for Automatic Creation of Posting"
+    },
+    "CAWorkflowCheckReason": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWorkflowCheckReason",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Check Reason",
+     "@Common.Heading": "CR",
+     "@Common.QuickInfo": "Check Reason for Workflows Acc. to Dual Control Principle",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=C4EYE_KK"
+    },
+    "CAWorkflowCheckProcess": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWorkflowCheckProcess",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Process",
+     "@Common.QuickInfo": "Editing Process to Be Confirmed"
+    },
+    "CANegativePostingControlCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgNgtvPostingCtrlCode",
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Negative Posting",
+     "@Common.Heading": "Negative Pstng",
+     "@Common.QuickInfo": "Control Field for Negative Posting"
+    },
+    "CAPartnerSettlementStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPrtnSettlementStatus",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Revenue Sharing",
+     "@Common.QuickInfo": "Status of Partner Settlement Using Billable Items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PTITM_KK"
+    },
+    "CAIsPartOfJointLiability": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Collab. Liability",
+     "@Common.Heading": "Collaborative Liability Item",
+     "@Common.QuickInfo": "Item Is Part of a Collaborative Liability",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PALIX_KK"
+    },
+    "CADocumentOriginCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocumentOriginCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Origin",
+     "@Common.Heading": "Origin",
+     "@Common.QuickInfo": "Document Origin Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HERKF_KK"
+    },
+    "CASubstituteDocumentNumber": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Substitute Document",
+     "@Common.QuickInfo": "Number of the Substitute FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABWBL_GFN_KK"
+    },
+    "CASubstituteDocumentCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSubstitDocCategory",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Doc.Cat.",
+     "@Common.Heading": "T",
+     "@Common.QuickInfo": "Category of Substitute Document in FI-CA",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ABWTP_KK"
+    },
+    "CAStatisticalCodeOfOriginItem": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgOriglStstclItemCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Triggering Stat. Key",
+     "@Common.Heading": "T",
+     "@Common.QuickInfo": "Statistical Key of the Triggering Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ASTKZ_KK"
+    },
+    "CADocumentNumberOfOriginItem": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Triggering Document",
+     "@Common.Heading": "Trig. Doc.",
+     "@Common.QuickInfo": "Number of Triggering Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ASBLG_KK"
+    },
+    "CAReferenceDocument": {
+     "type": "cds.String",
+     "length": 16,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Ref. document number",
+     "@Common.Heading": "Reference",
+     "@Common.QuickInfo": "Reference document number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XBLNR_KK"
+    },
+    "DocumentDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Document Date",
+     "@Common.Heading": "Doc. Date",
+     "@Common.QuickInfo": "Document Date in Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BLDAT"
+    },
+    "CAPostingDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Posting Date",
+     "@Common.Heading": "Pstng Date",
+     "@Common.QuickInfo": "Posting Date in the Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BUDAT"
+    },
+    "CANetDueDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Net Due Date",
+     "@Common.Heading": "Due",
+     "@Common.QuickInfo": "Due date for net payment",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FAEDN_KK"
+    },
+    "CADeferralDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Deferral To",
+     "@Common.Heading": "Deferral",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STUDT_KK"
+    },
+    "TransactionCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Currency",
+     "@Common.Heading": "Crcy",
+     "@Common.QuickInfo": "Transaction Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BLWAE_KK"
+    },
+    "CompanyCodeCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Currency",
+     "@Common.Heading": "Crcy",
+     "@Common.QuickInfo": "Currency Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WAERS"
+    },
+    "AdditionalCurrency1": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Additional Crcy 1",
+     "@Common.Heading": "Additional Currency 1",
+     "@Common.QuickInfo": "Additional Currency 1"
+    },
+    "AdditionalCurrency2": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Additional Crcy 2",
+     "@Common.Heading": "Additional Currency 2",
+     "@Common.QuickInfo": "Additional Currency 2"
+    },
+    "CAExchangeRate": {
+     "type": "cds.Decimal",
+     "precision": 9,
+     "scale": 5,
+     "notNull": true,
+     "@Common.Label": "Absolute Exchange Rate"
+    },
+    "ExchRateIsIndirectQuotation": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Exchange Rate Is Indirect Quotation"
+    },
+    "CAAmountInLocalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "CompanyCodeCurrency"
+     },
+     "@Common.Label": "Local Currency Amt",
+     "@Common.QuickInfo": "Amount In Local Currency With +/- Signs",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETRH_KK"
+    },
+    "CAAmountInTransactionCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Amount",
+     "@Common.QuickInfo": "Amount in Transaction Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETRW_KK"
+    },
+    "CAAmountInSecondCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "AdditionalCurrency1"
+     },
+     "@Common.Label": "Amount in LC 2",
+     "@Common.QuickInfo": "Amount in Second Parallel Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETR2_KK"
+    },
+    "CAAmountInThirdCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "AdditionalCurrency2"
+     },
+     "@Common.Label": "Amount in LC 3",
+     "@Common.QuickInfo": "Amount in Third Parallel Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETR3_KK"
+    },
+    "CACashDiscountDueDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Cash Discnt Due Date",
+     "@Common.Heading": "Disc. Due",
+     "@Common.QuickInfo": "Due Date for Cash Discount",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FAEDS_KK"
+    },
+    "CACashDiscountRate": {
+     "type": "cds.Decimal",
+     "precision": 5,
+     "scale": 3,
+     "notNull": true,
+     "@Common.Label": "Cash discount rate",
+     "@Common.Heading": "Discnt",
+     "@Common.QuickInfo": "Cash Discount Percentage Rate",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SKTPZ_KK"
+    },
+    "CAEligibleAmountForCshDiscount": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Discount Base",
+     "@Common.QuickInfo": "Amount Eligible for Cash Discount in Document Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SKFBT_GFN_KK"
+    },
+    "CACashDiscAmountInClearingCrcy": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAClearingCurrency"
+     },
+     "@Common.Label": "Discount / Surcharge",
+     "@Common.Heading": "Discount/Surcharge",
+     "@Common.QuickInfo": "Cash Discount Granted/Surcharge Levied in Clearing Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGSK_KK"
+    },
+    "TaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Code",
+     "@Common.QuickInfo": "Tax on Sales/Purchases Code",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FIS_MWSKZ"
+    },
+    "CASupplementaryTaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Supplementary Tax",
+     "@Common.Heading": "SuTax",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MWSZKZ_KK"
+    },
+    "CATaxAmountInLocalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "CompanyCodeCurrency"
+     },
+     "@Common.Label": "LC Tax Amount",
+     "@Common.QuickInfo": "Tax Amount in Local Currency With +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBETH_KK"
+    },
+    "CATaxAmountInTransCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Tax Amount",
+     "@Common.QuickInfo": "Tax Amount in Transaction Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBETW_KK"
+    },
+    "CATaxAmountInSecondCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "AdditionalCurrency1"
+     },
+     "@Common.Label": "Tax in Second LC",
+     "@Common.QuickInfo": "Tax Amount in Second Parallel Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBET2_KK"
+    },
+    "CATaxAmountInThirdCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "AdditionalCurrency2"
+     },
+     "@Common.Label": "Tax in Third LC",
+     "@Common.QuickInfo": "Tax Amount in Third Parallel Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBET3_KK"
+    },
+    "CADownPaymentTaxAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Account",
+     "@Common.Heading": "Tax Acct",
+     "@Common.QuickInfo": "Account for Posting Sales / Purchase Tax for Down Payments",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MWSKO_KK"
+    },
+    "CADownPaymentOffsetTaxAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Offset tax account",
+     "@Common.Heading": "Offset tax",
+     "@Common.QuickInfo": "Account for offsetting tax posting in down payments",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MWVKO_KK"
+    },
+    "TaxJurisdiction": {
+     "type": "cds.String",
+     "length": 15,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TaxJurisdiction",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Jurisdiction"
+    },
+    "CATaxDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Tax Date",
+     "@Common.QuickInfo": "Decisive Date for Calculating Taxes",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TXDAT_KK"
+    },
+    "WithholdingTaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "WithholdingTaxCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Withholding Tax Code"
+    },
+    "CAWithholdingTaxSupplement": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWhldgTaxSupplement",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "WHT Supplement",
+     "@Common.Heading": "Withholding Tax Supplement",
+     "@Common.QuickInfo": "Withholding Tax Supplement",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=QSSEW_GFN_KK"
+    },
+    "CAWithholdingTaxCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWithholdingTaxCat",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "WHT Item Category",
+     "@Common.QuickInfo": "Line Item Category From Withholding Tax View"
+    },
+    "CABaseAmountForWithholdingTax": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Tax Base Amount",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=QSSHB_KK"
+    },
+    "CAWithholdingTaxAmount": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "WHT Amount",
+     "@Common.QuickInfo": "Withholding Tax Amount (in Document Currency)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=QBSHB_GFN_KK"
+    },
+    "CAWithholdingTaxPercentage": {
+     "type": "cds.String",
+     "length": 7,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Withholding Tax Pct",
+     "@Common.QuickInfo": "Withholding Tax Percentage",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=QSPRZ_KK"
+    },
+    "WithholdingTaxCertificate": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "WHT Certificate",
+     "@Common.Heading": "Withholding Tax Certificate",
+     "@Common.QuickInfo": "Withholding Tax Certificate"
+    },
+    "CAOtherTaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgOtherTaxCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Other Tax Code",
+     "@Common.QuickInfo": "Tax Code for Other Taxes",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STRKZ_GFN_KK"
+    },
+    "CAGroupingCodeForTaxItems": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Group",
+     "@Common.QuickInfo": "Grouping Key for Tax Items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TXGRP_KK"
+    },
+    "CATaxPortionInLocalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "CompanyCodeCurrency"
+     },
+     "@Common.Label": "Tax Portion in LC",
+     "@Common.Heading": "Tax Portion LC",
+     "@Common.QuickInfo": "Tax Portion in FI-CA Local Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SCTAX_GFN_KK"
+    },
+    "CATaxPortionInTransCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Tax Portion",
+     "@Common.QuickInfo": "Tax Portion in Document Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STTAX_KK"
+    },
+    "CATaxIsCalculatedExternally": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Tax by Document",
+     "@Common.Heading": "Tax by Doc",
+     "@Common.QuickInfo": "Tax on Sales/Purchases Was Calculated by Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XUSTPD_KK"
+    },
+    "CAPaymentMethod": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPaymentMethod",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Payment Method",
+     "@Common.Heading": "Payt Meth.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PYMET_KK"
+    },
+    "CAPaymentCompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Paying Company Code",
+     "@Common.QuickInfo": "Company Code for Automatic Payment Transactions",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PYBUK_KK"
+    },
+    "CAGroupingForPayment": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Payment Grouping",
+     "@Common.Heading": "Pymt Gpg",
+     "@Common.QuickInfo": "Grouping field for automatic payments",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PYGRP_KK"
+    },
+    "CAPaymentSpecificationCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPaytSpecCategory",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Specification Cat.",
+     "@Common.Heading": "Cat",
+     "@Common.QuickInfo": "Category of Payment Specification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PDTYP_KK"
+    },
+    "CAClearingStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgClearingStatus",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Status",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGST_KK"
+    },
+    "CAClearingDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Clearing Date",
+     "@Common.Heading": "Clear.Date",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGDT_KK"
+    },
+    "CAClearingDocumentNumber": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Document",
+     "@Common.Heading": "Clear.Doc.",
+     "@Common.QuickInfo": "Clearing Document or Printed Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGBL_KK"
+    },
+    "CAPostingDateOfClearingDoc": {
+     "type": "cds.Date",
+     "@Common.Label": "Clearing Post. Date",
+     "@Common.Heading": "Cl.PostDte",
+     "@Common.QuickInfo": "Clearing Document Posting Date",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGBD_KK"
+    },
+    "CAClearingReason": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgClearingReason",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Reason",
+     "@Common.Heading": "CR",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGRD_KK"
+    },
+    "CAClearingCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Currency",
+     "@Common.Heading": "ClCur",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGWA_KK"
+    },
+    "CAClearingAmountInClearingCrcy": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAClearingCurrency"
+     },
+     "@Common.Label": "Clearing Amount",
+     "@Common.Heading": "ClAmt",
+     "@Common.QuickInfo": "Clearing amount in clearing currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGBT_KK"
+    },
+    "CATaxAmountInClearingCrcy": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAClearingCurrency"
+     },
+     "@Common.Label": "Tax Amt in Cl. Crcy",
+     "@Common.Heading": "Tax Amt in Cl.Crcy",
+     "@Common.QuickInfo": "Tax Amount in Clearing Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGBS_KK"
+    },
+    "CAValueDateForClearing": {
+     "type": "cds.Date",
+     "@Common.Label": "Clearing Value Date",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGVD_KK"
+    },
+    "CAClearingRestrictionCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgClearingRstrcnCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Restriction",
+     "@Common.Heading": "Restrict.",
+     "@Common.QuickInfo": "Clearing restriction",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGRS_KK"
+    },
+    "CAClearingPostingIsReset": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Reset Clearing",
+     "@Common.QuickInfo": "Clearing posting reversed"
+    },
+    "CAItemIsWithdrawn": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Canceled",
+     "@Common.Heading": "C",
+     "@Common.QuickInfo": "Item Canceled",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AUGOB_KK"
+    },
+    "CAItemIsExcludedFromDunning": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Cannot Be Dunned",
+     "@Common.QuickInfo": "Exclude Item from Dunning Run",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XMANL_KK"
+    },
+    "CADunningProcedure": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDunningProcedure",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Dunning Procedure",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MAHNV_KK"
+    },
+    "CAGrpgCodeForTransfToCollAgcy": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Collection item",
+     "@Common.Heading": "ColItm",
+     "@Common.QuickInfo": "Collection Item",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=INKPS_KK"
+    },
+    "CAIsIncludedInCollectionCase": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Collection Case",
+     "@Common.QuickInfo": "Item Is Included in Collection Case",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XCOLC_KK"
+    },
+    "CashPlanningGroup": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Planning Group",
+     "@Common.Heading": "Plan. grp",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FDGRP_KK"
+    },
+    "PlanningLevel": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CashFlowPlanningLevel",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Planning Level",
+     "@Common.Heading": "Level",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FDLEV"
+    },
+    "CAAdditionalDaysForCashMgmt": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Cash Mgmt Extra Days",
+     "@Common.Heading": "ED",
+     "@Common.QuickInfo": "Cash Management Extra Days",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FDZTG_KK"
+    },
+    "PlannedAmtInTransactionCrcy": {
+     "type": "cds.Decimal",
+     "precision": 23,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Plnd Amt Trans. Crcy",
+     "@Common.Heading": "Planned Amt in Transaction Crcy",
+     "@Common.QuickInfo": "Planned Amount in Transaction Currency"
+    },
+    "CAAltvBPForPayment": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Partner for Payment",
+     "@Common.QuickInfo": "Alternative Business Partner for Payments",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EMGPA_KK"
+    },
+    "CABankOfAltvBPForPayment": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Bank Details",
+     "@Common.Heading": "BDID",
+     "@Common.QuickInfo": "Bank Details ID of Payee",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EMBVT_KK"
+    },
+    "CAAddressOfAltvBPForPayment": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Address Number",
+     "@Common.Heading": "Addr. No.",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AD_ADDRNUM"
+    },
+    "CACardOfAltvBPForPayment": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Card ID",
+     "@Common.Heading": "CardID",
+     "@Common.QuickInfo": "Alternative Payment Card ID in Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EMCRD_KK"
+    },
+    "CAGLPostingCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "G/L Currency",
+     "@Common.QuickInfo": "Update Currency for General Ledger Transaction Figures",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PSWSL_KK"
+    },
+    "CAGLPostingAmount": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAGLPostingCurrency"
+     },
+     "@Common.Label": "General Ledger Amt",
+     "@Common.QuickInfo": "Amount for Updating in General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PSWBT_KK"
+    },
+    "CAGLPostingTaxAmount": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "CAGLPostingCurrency"
+     },
+     "@Common.Label": "G/L Tax Amount",
+     "@Common.QuickInfo": "Tax Amount for Update in General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PSWTX_KK"
+    },
+    "CAIsSeparateLineItemInGL": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Line item",
+     "@Common.Heading": "Item",
+     "@Common.QuickInfo": "Create Line Item in General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XEIPH_KK"
+    },
+    "CAIsCashFlowItem": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Cash Flow",
+     "@Common.QuickInfo": "Document Contains Assignments from Cash Flows",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XCSHA_KK"
+    },
+    "CACashFlowAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Cash Flow Acct",
+     "@Common.Heading": "Account for Cash Flow Analysis",
+     "@Common.QuickInfo": "Originating Account in Cash Flow Anlaysis",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=REACC_KK"
+    },
+    "CACashFlowCompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Cash Flow CoCd",
+     "@Common.Heading": "Partner CoCd - Cash Flow",
+     "@Common.QuickInfo": "Partner Company Code for Cash Flow Analysis",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=REBUK_KK"
+    },
+    "CAPaymentPreNotificationCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPaymentPreNotifCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Payment Order",
+     "@Common.Heading": "Payt Order",
+     "@Common.QuickInfo": "Item Included in a Payment Order",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XPYOR_KK"
+    },
+    "CASEPAPreNotificationNumber": {
+     "type": "cds.String",
+     "length": 16,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Pre-Notification",
+     "@Common.Heading": "Pre-Notif.",
+     "@Common.QuickInfo": "Number of Debit Memo Notification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PNNUM_KK"
+    },
+    "CASEPAPreNotifOriginCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSEPAPreNotifOrignCd",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Mandate Origin",
+     "@Common.Heading": "Origin",
+     "@Common.QuickInfo": "Origin of Direct Debit Pre-Notification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PNHKF_KK"
+    },
+    "CASEPAPreNotifExecutionDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Executed On",
+     "@Common.Heading": "Exec.Date",
+     "@Common.QuickInfo": "Date of Execution of Direct Debit Pre-Notifcation",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PNEXD_KK"
+    },
+    "CASEPAPreNotificationRqmtCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgSEPAPreNotifRqmtCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Requirement",
+     "@Common.QuickInfo": "Necessity of a Notification",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PNCTR_KK"
+    },
+    "CARevenueDistrFinalRecipient": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Final Recipient",
+     "@Common.Heading": "Final Rec.",
+     "@Common.QuickInfo": "Contract Account of Final Recipient",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FINRE_KK"
+    },
+    "CARevenueDistrCurrentStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgRevnDistrStatus",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Curr. Distrib. Stat.",
+     "@Common.Heading": "CStat",
+     "@Common.QuickInfo": "Current Distribution Status",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RDSTA_KK"
+    },
+    "CARevenueDistrLastStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgRevnDistrStatus",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Last Distrib. Status",
+     "@Common.Heading": "LStat",
+     "@Common.QuickInfo": "Last Distribution Status Reported",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RDSTB_KK"
+    },
+    "CACurrentFactoringStatusOfRbl": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgFactoringRblStatus",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Receivable Status",
+     "@Common.Heading": "Current Status of Receivable",
+     "@Common.QuickInfo": "Factoring: Current Status of Receivable",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FASTA_KK"
+    },
+    "CAFactoringCheckStsForClrgInfo": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgFctrngClrgChkStatus",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Check Status",
+     "@Common.QuickInfo": "Factoring: Check Status for Clearing Information",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PASTA_KK"
+    },
+    "SEPAMandateCAInternalID": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Mandate Reference",
+     "@Common.Heading": "Mand.",
+     "@Common.QuickInfo": "Mandate Identifier",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=EMMND_KK"
+    },
+    "_DocHeader": {
+     "type": "cds.Association",
+     "target": "OP_CADOCUMENTMANAGE_0001.DocumentHeader",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_DocHeader",
+        "CADocumentNumber"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "CADocumentNumber"
+       ]
+      }
+     ]
+    }
+   },
+   "@Common.Label": "Document Logical Bus.Part. Item",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_DocHeader"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "CAAmountInLocalCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAAmountInTransactionCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAAmountInSecondCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAAmountInThirdCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAEligibleAmountForCshDiscount"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CACashDiscAmountInClearingCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInLocalCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInTransCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInSecondCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInThirdCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CABaseAmountForWithholdingTax"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAWithholdingTaxAmount"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxPortionInLocalCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxPortionInTransCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAClearingAmountInClearingCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxAmountInClearingCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "PlannedAmtInTransactionCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAGLPostingAmount"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAGLPostingTaxAmount"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  },
+  "OP_CADOCUMENTMANAGE_0001.DocumentHeader": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "CADocumentNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Number",
+     "@Common.Heading": "Doc. No.",
+     "@Common.QuickInfo": "Number of a FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPBEL_KK"
+    },
+    "CreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Created By"
+    },
+    "CreationDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Creation Date",
+     "@Common.Heading": "Journal Entry Creation Date"
+    },
+    "CreationTime": {
+     "type": "cds.Time",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Creation Time"
+    },
+    "CATaxCompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Company Code",
+     "@Common.Heading": "TxCC",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STBUK_KK"
+    },
+    "CAStorageLocationOfTaxSuplmnt": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgTaxSupplementStorLoc",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Storage Location",
+     "@Common.Heading": "Tax Supplement Storage Locat.",
+     "@Common.QuickInfo": "Storage Location of Tax Supplement for Telco Tax (U.S.A)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=UTLOC_UT_KK"
+    },
+    "CATaxCodeWasExchanged": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Tax Codes Exchanged",
+     "@Common.QuickInfo": "Tax Codes Were Exchanged",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XTXCH_KK"
+    },
+    "TaxReportingDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Tax Reporting Date",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VATDATE"
+    },
+    "CAReconciliationKey": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Reconciliation Key",
+     "@Common.Heading": "Reconcil. Key",
+     "@Common.QuickInfo": "Reconciliation Key for General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FIKEY_KK"
+    },
+    "CASeparateDocIsCreatedInGL": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Single Document",
+     "@Common.Heading": "SingD",
+     "@Common.QuickInfo": "Create Separate Document in General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XEIBH_KK"
+    },
+    "CARequestedPeriodForGLTransfer": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgReqdSpecialPeriod",
+     "@Core.Immutable": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "FI-CA Special Period",
+     "@Common.QuickInfo": "Requested Special Period for Transfer to General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WNPER_KK"
+    },
+    "CAApplicationArea": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgApplicationArea",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Application Area",
+     "@Common.Heading": "ApArea",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=APPLK_KK"
+    },
+    "CADocumentType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocumentType",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Type",
+     "@Common.Heading": "DT",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BLART_KK"
+    },
+    "CADocumentOriginCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocumentOriginCode",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Origin",
+     "@Common.Heading": "Origin",
+     "@Common.QuickInfo": "Document Origin Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=HERKF_KK"
+    },
+    "TransactionCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Transaction Currency"
+    },
+    "DocumentDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Journal Entry Date"
+    },
+    "CAPostingDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Posting Date",
+     "@Common.Heading": "Post. Date",
+     "@Common.QuickInfo": "Posting Date in the Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BUDAT_KK"
+    },
+    "ExchangeRateDate": {
+     "type": "cds.Date",
+     "@Core.Immutable": true,
+     "@Common.Label": "Exchange Rate Date"
+    },
+    "CAReferenceDocument": {
+     "type": "cds.String",
+     "length": 16,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Ref. document number",
+     "@Common.Heading": "Reference",
+     "@Common.QuickInfo": "Reference document number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XBLNR_KK"
+    },
+    "CAReturnReason": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgReturnReason",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Return Reason",
+     "@Common.Heading": "RR",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=RLGRD_KK"
+    },
+    "CAPostingReason": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgPostingReason",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Posting Reason",
+     "@Common.Heading": "PR",
+     "@Common.QuickInfo": "Posting Reason (For Write-Offs And Transfer Postings)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BUGRD_KK"
+    },
+    "ReferenceDocumentType": {
+     "type": "cds.String",
+     "length": 5,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ReferenceDocumentType",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Reference Document Type"
+    },
+    "OriginalReferenceDocument": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Reference Key",
+     "@Common.Heading": "Ref. Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AWKEY"
+    },
+    "CAReversedDocumentNumber": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Reversed Document",
+     "@Common.QuickInfo": "Number of Reversed Document"
+    },
+    "CAClearingInformation": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgClearingInformation",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Clearing Information",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AGINF_KK"
+    },
+    "CAReversalDocumentNumber": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Reversal Document",
+     "@Common.Heading": "Revers.Doc."
+    },
+    "CADocumentSupplements": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocumentSupplement",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Doc supps",
+     "@Common.QuickInfo": "Existing document supplements"
+    },
+    "LogicalSystem": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Log. system source",
+     "@Common.Heading": "Log.System",
+     "@Common.QuickInfo": "Logical system of source document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=AWSYS"
+    },
+    "CAWorkflowCheckReason": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWorkflowCheckReason",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Check Reason",
+     "@Common.Heading": "CR",
+     "@Common.QuickInfo": "Check Reason for Workflows Acc. to Dual Control Principle",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=C4EYE_KK"
+    },
+    "CAWorkflowCheckProcess": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWorkflowCheckProcess",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Process",
+     "@Common.QuickInfo": "Editing Process to Be Confirmed"
+    },
+    "CADocumentTransactionClass": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocTransactionClass",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Transact.type",
+     "@Common.Heading": "T",
+     "@Common.QuickInfo": "Transaction Class of Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TATYP_KK"
+    },
+    "CADocContainsCashFlowItems": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Cash Flow",
+     "@Common.QuickInfo": "Document Contains Assignments from Cash Flows",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XCSHA_KK"
+    },
+    "CADocumentClass": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocumentClass",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document class",
+     "@Common.Heading": "C",
+     "@Common.QuickInfo": "Document Class",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BLTYP_KK"
+    },
+    "CADocumentVersion": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgDocumentVersion",
+     "@Core.Immutable": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Version",
+     "@Common.QuickInfo": "Version Number"
+    },
+    "IsIndividualPosting": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Individual Posting",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XSING_KK"
+    },
+    "CADocumentIsAged": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Immutable": true,
+     "@Common.Label": "Data Aging",
+     "@Common.QuickInfo": "Data Aging: Document was already in historical area",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XDAAG_KK"
+    },
+    "SAP__Messages": {
+     "items": {
+      "type": "OP_CADOCUMENTMANAGE_0001.SAP__Message",
+      "notNull": true
+     }
+    },
+    "_BPItem": {
+     "type": "cds.Composition",
+     "target": "OP_CADOCUMENTMANAGE_0001.BPItem",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "_BPItem",
+        "_DocHeader"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ],
+     "@Common.Composition": true
+    },
+    "_GLItem": {
+     "type": "cds.Composition",
+     "target": "OP_CADOCUMENTMANAGE_0001.GLItem",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "_GLItem",
+        "_DocHeader"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ],
+     "@Common.Composition": true
+    }
+   },
+   "@Common.Label": "Contract Accounting Document",
+   "@Common.Messages": {
+    "=": "SAP__Messages"
+   },
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.UpdateRestrictions.DeltaUpdateSupported": true,
+   "@Capabilities.UpdateRestrictions.NonUpdatableProperties": [
+    "CreatedByUser",
+    "CreationDate",
+    "CreationTime",
+    "CATaxCompanyCode",
+    "CAStorageLocationOfTaxSuplmnt",
+    "CATaxCodeWasExchanged",
+    "TaxReportingDate",
+    "CAReconciliationKey",
+    "CASeparateDocIsCreatedInGL",
+    "CARequestedPeriodForGLTransfer",
+    "CAApplicationArea",
+    "CADocumentType",
+    "CADocumentOriginCode",
+    "TransactionCurrency",
+    "DocumentDate",
+    "CAPostingDate",
+    "ExchangeRateDate",
+    "CAReturnReason",
+    "CAPostingReason",
+    "ReferenceDocumentType",
+    "OriginalReferenceDocument",
+    "CAReversedDocumentNumber",
+    "CAClearingInformation",
+    "CAReversalDocumentNumber",
+    "CADocumentSupplements",
+    "LogicalSystem",
+    "CAWorkflowCheckReason",
+    "CAWorkflowCheckProcess",
+    "CADocumentTransactionClass",
+    "CADocContainsCashFlowItems",
+    "CADocumentClass",
+    "CADocumentVersion",
+    "IsIndividualPosting",
+    "CADocumentIsAged"
+   ],
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_BPItem",
+    "_GLItem"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Capabilities.DeepUpdateSupport.ContentIDSupported": true,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false
+  },
+  "OP_CADOCUMENTMANAGE_0001.GLItem": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "CADocumentNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Number",
+     "@Common.Heading": "Doc. No.",
+     "@Common.QuickInfo": "Number of a FI-CA Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=OPBEL_KK"
+    },
+    "CAGLItemNumber": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Item",
+     "@Common.Heading": "Itm",
+     "@Common.QuickInfo": "Item Number in FI-CA Document"
+    },
+    "CompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Company Code",
+     "@Common.Heading": "CoCd",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BUKRS"
+    },
+    "BusinessArea": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessArea",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Area"
+    },
+    "BusinessPlace": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPlace",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Place",
+     "@Common.Heading": "BusP",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FARP_BUPLA"
+    },
+    "Segment": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Segment",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Segment",
+     "@Common.QuickInfo": "Segment for Segmental Reporting"
+    },
+    "ProfitCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ProfitCenter",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Profit Center"
+    },
+    "PartnerCompany": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Trading Partner",
+     "@Common.QuickInfo": "Company ID of Trading Partner",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FIS_RASSC"
+    },
+    "GLAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "GeneralLedgerAccount",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "G/L Account",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FIS_RACCT"
+    },
+    "ValueDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Value date",
+     "@Common.Heading": "Value Date",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=VALUT"
+    },
+    "CAExchangeRate": {
+     "type": "cds.Decimal",
+     "precision": 9,
+     "scale": 5,
+     "notNull": true,
+     "@Common.Label": "Absolute Exchange Rate"
+    },
+    "ExchRateIsIndirectQuotation": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Exchange Rate Is Indirect Quotation"
+    },
+    "TransactionCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Transaction Currency"
+    },
+    "Currency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Currency",
+     "@Common.Heading": "Crcy",
+     "@Common.QuickInfo": "Currency Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WAERS"
+    },
+    "CAAmountInLocalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "Currency"
+     },
+     "@Common.Label": "Local Currency Amt",
+     "@Common.QuickInfo": "Amount In Local Currency With +/- Signs",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETRH_KK"
+    },
+    "CAAmountInTransactionCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Amount",
+     "@Common.QuickInfo": "Amount in Transaction Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETRW_KK"
+    },
+    "CAAmountInSecondCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "Currency"
+     },
+     "@Common.Label": "Amount in LC 2",
+     "@Common.QuickInfo": "Amount in Second Parallel Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETR2_KK"
+    },
+    "CAAmountInThirdCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "Currency"
+     },
+     "@Common.Label": "Amount in LC 3",
+     "@Common.QuickInfo": "Amount in Third Parallel Currency with +/- Sign",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=BETR3_KK"
+    },
+    "CAAccountAssignmentCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgAccountAssignmentCat",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Acct Assignment Cat.",
+     "@Common.Heading": "AC",
+     "@Common.QuickInfo": "Account Assignment Category",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KONTT_KK"
+    },
+    "CAAccountAssignment": {
+     "type": "cds.String",
+     "length": 50,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Account Assignment",
+     "@Common.QuickInfo": "Account Assgt String for Application-Specific Account Assgts",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KONTL_KK"
+    },
+    "CostCenter": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Cost Center",
+     "@Common.Heading": "Cost Ctr",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KOSTL"
+    },
+    "SalesOrder": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Sales Order",
+     "@Common.Heading": "Sales Ord.",
+     "@Common.QuickInfo": "Sales Order Number",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KDAUF"
+    },
+    "SalesOrderItem": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Sales Order Item",
+     "@Common.Heading": "SO Item",
+     "@Common.QuickInfo": "Item Number in Sales Order",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KDPOS"
+    },
+    "CAReconciliationKey": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Reconciliation Key",
+     "@Common.Heading": "Reconcil. Key",
+     "@Common.QuickInfo": "Reconciliation Key for General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FIKEY_KK"
+    },
+    "CAInternalPostingReasonCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgIntPostingReasonCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Int. Posting Reason",
+     "@Common.Heading": "PR",
+     "@Common.QuickInfo": "Reason for Automatic Creation of Posting"
+    },
+    "CANegativePostingControlCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgNgtvPostingCtrlCode",
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Negative Posting",
+     "@Common.Heading": "Negative Pstng",
+     "@Common.QuickInfo": "Control Field for Negative Posting"
+    },
+    "CAGLPostingCurrency": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "G/L Currency",
+     "@Common.QuickInfo": "Update Currency for General Ledger Transaction Figures",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=PSWSL_KK"
+    },
+    "LedgerGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Ledger Group",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FAGL_LDGRP"
+    },
+    "ProfitabilitySegment_2": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Profitability Segment"
+    },
+    "ProfitabilitySegmentChanges": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Subnumber",
+     "@Common.Heading": "SubN",
+     "@Common.QuickInfo": "Profitability Segment Changes (CO-PA)"
+    },
+    "PlanningLevel": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CashFlowPlanningLevel",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Planning Level",
+     "@Common.Heading": "Level",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FDLEV"
+    },
+    "CARepetitionGroup": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Repetition group",
+     "@Common.Heading": "RGr",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=WHGRP_KK"
+    },
+    "CATransactionKeyAccountDetn": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgAcctDetnTransKey",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Automatic Posting",
+     "@Common.Heading": "Aut",
+     "@Common.QuickInfo": "Transaction key for account determination",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KTOSL_KK"
+    },
+    "ConditionType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Condition Type",
+     "@Common.Heading": "CnTy",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KSCHL"
+    },
+    "CAIsSeparateLineItemInGL": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Line item",
+     "@Common.Heading": "Item",
+     "@Common.QuickInfo": "Create Line Item in General Ledger",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XEIPH_KK"
+    },
+    "BaseUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.IsUnit": true,
+     "@Common.Label": "Base Unit of Measure",
+     "@Common.Heading": "BUn",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MEINS"
+    },
+    "TaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Code",
+     "@Common.QuickInfo": "Tax on Sales/Purchases Code",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FIS_MWSKZ"
+    },
+    "CASupplementaryTaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Supplementary Tax",
+     "@Common.Heading": "SuTax",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=MWSZKZ_KK"
+    },
+    "CAWithholdingTaxSupplement": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgWhldgTaxSupplement",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Withhldng tax suppl.",
+     "@Common.Heading": "WHTSp",
+     "@Common.QuickInfo": "Withholding Tax Supplement",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=QSSEW_KK"
+    },
+    "CAOtherTaxCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgOtherTaxCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Code Other Taxes",
+     "@Common.Heading": "Tx",
+     "@Common.QuickInfo": "Tax Code for Other Taxes",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STRKZ_KK"
+    },
+    "CAGroupingCodeForTaxItems": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Group",
+     "@Common.QuickInfo": "Grouping Key for Tax Items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TXGRP_KK"
+    },
+    "TaxJurisdiction": {
+     "type": "cds.String",
+     "length": 15,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TaxJurisdiction",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Jurisdiction"
+    },
+    "CAEnteredTaxJurisdictionCode": {
+     "type": "cds.String",
+     "length": 15,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TaxJurisdiction",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Orig. jurisdiction",
+     "@Common.Heading": "Orig.jurisdict.",
+     "@Common.QuickInfo": "Tax Jurisdiction Code (Entered value)"
+    },
+    "CATaxJurisdictionLevelCounter": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Tax Level",
+     "@Common.Heading": "L",
+     "@Common.QuickInfo": "Level Counter for Multi-Level Taxes in Tax Jurisdiction"
+    },
+    "CATaxExceptionID": {
+     "type": "cds.String",
+     "length": 16,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Tax Exception",
+     "@Common.QuickInfo": "Key for Tax Exception",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TXEXK_KK"
+    },
+    "CATaxDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Tax Date",
+     "@Common.QuickInfo": "Decisive Date for Calculating Taxes",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=TXDAT_KK"
+    },
+    "CATaxBaseAmountInLocalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "Currency"
+     },
+     "@Common.Label": "Tax base in LC",
+     "@Common.QuickInfo": "Amount Subject to Tax in Local Currency (Tax Base Amount)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBASH_KK"
+    },
+    "CATaxBaseAmount": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Tax Base Amount",
+     "@Common.QuickInfo": "Amount Subject to Tax in Transaction Currency (Tax Base Amt)",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SBASW_KK"
+    },
+    "CANonDeductibleTxAmtInDocCrcy": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Non-Ded. Tax",
+     "@Common.Heading": "Non-Deductible Tax (Document Currency)",
+     "@Common.QuickInfo": "Non-Deductible Tax Amount in Document Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=NDTAX_KK"
+    },
+    "CANonDeductibleTxAmtInLoclCrcy": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "Currency"
+     },
+     "@Common.Label": "Non-Ded.Tax LC",
+     "@Common.Heading": "Non-Deductible Tax (Local Currency)",
+     "@Common.QuickInfo": "Non-Deductible Tax Amount in Local Currency"
+    },
+    "CAContainsNonDeductibleInptTax": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgNonDcblInputTaxCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Non-Ded. Input Tax",
+     "@Common.Heading": "Non-Deductible Input Tax",
+     "@Common.QuickInfo": "Contains Non-Deductible Input Tax"
+    },
+    "CATaxRate": {
+     "type": "cds.String",
+     "length": 7,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Tax Rate",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STPRZ_KK"
+    },
+    "GrossIncomeTaxActivityCode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Activity Code GI Tax",
+     "@Common.Heading": "AC",
+     "@Common.QuickInfo": "Activity Code for Gross Income Tax",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=J_1AGICD_D"
+    },
+    "EmploymentTaxDistributionType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Distribution Type",
+     "@Common.Heading": "Distr",
+     "@Common.QuickInfo": "Distribution Type for Employment Tax",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=J_1ADTYP_D"
+    },
+    "CATaxPortionInLocalCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "Currency"
+     },
+     "@Common.Label": "FI-CA Tax Portion",
+     "@Common.QuickInfo": "Tax Portion in FI-CA Local Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=SCTAX_KK"
+    },
+    "CATaxPortionInTransCurrency": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "notNull": true,
+     "@Measures.ISOCurrency": {
+      "=": "TransactionCurrency"
+     },
+     "@Common.Label": "Tax Portion",
+     "@Common.QuickInfo": "Tax Portion in Document Currency",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=STTAX_KK"
+    },
+    "CATaxIsCalculatedExternally": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Tax by Document",
+     "@Common.Heading": "Tax by Doc",
+     "@Common.QuickInfo": "Tax on Sales/Purchases Was Calculated by Document",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XUSTPD_KK"
+    },
+    "CAAltvExchangeRateSetCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgAltvExchRateSetCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Alt. Exchange Rate",
+     "@Common.Heading": "Alternative Exchange Rate for Tax Items",
+     "@Common.QuickInfo": "Alternative Exchange Rate for Tax Items",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XDEXR_KK"
+    },
+    "CAIsCashFlowItem": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Cash Flow",
+     "@Common.QuickInfo": "Document Contains Assignments from Cash Flows",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XCSHA_KK"
+    },
+    "CACashFlowAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "GeneralLedgerAccount",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Cash Flow Acct",
+     "@Common.Heading": "Account for Cash Flow Analysis",
+     "@Common.QuickInfo": "Originating Account in Cash Flow Anlaysis",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=REACC_KK"
+    },
+    "CACashFlowCompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Cash Flow CoCd",
+     "@Common.Heading": "Partner CoCd - Cash Flow",
+     "@Common.QuickInfo": "Partner Company Code for Cash Flow Analysis",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=REBUK_KK"
+    },
+    "HouseBank": {
+     "type": "cds.String",
+     "length": 5,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "House Bank",
+     "@Common.Heading": "House Bk",
+     "@Common.QuickInfo": "House Bank Key",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FARP_HBKID"
+    },
+    "HouseBankAccount": {
+     "type": "cds.String",
+     "length": 5,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "House Bank Account"
+    },
+    "QuantitySignCode": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Quantity +/- Sign"
+    },
+    "BankStatementShortID": {
+     "type": "cds.String",
+     "length": 8,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Account Statement",
+     "@Common.Heading": "Acct Statmt",
+     "@Common.QuickInfo": "Short Key of Account Statement"
+    },
+    "BankStatementItem": {
+     "type": "cds.String",
+     "length": 5,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Memo Record Number",
+     "@Common.Heading": "MR No",
+     "@Common.QuickInfo": "Memo Record Number (Line Item Number in Bank Statement)"
+    },
+    "CashManagementLinkType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Link Type"
+    },
+    "CashManagementLink": {
+     "type": "cds.String",
+     "length": 32,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Link ID"
+    },
+    "CAItmIsCreatedByPostgInterface": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "Created Internally",
+     "@Common.Heading": "I",
+     "@Common.QuickInfo": "Item Created by Posting Interface",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XINTB_KK"
+    },
+    "CAStatusOfEuroConversion": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgEuroConversionStatus",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Euro Status",
+     "@Common.QuickInfo": "Status of Euro Conversion"
+    },
+    "CAProfitAnalysisUpdtIsDirect": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Common.Label": "CO-PA updated",
+     "@Common.QuickInfo": "CO-PA update done directly",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=XCOPA_KK"
+    },
+    "CAInvcgGroupingKey": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Invoicing Grouping",
+     "@Common.Heading": "InvGrp",
+     "@Common.QuickInfo": "Grouping Key for Invoicing",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=INVGR_KK"
+    },
+    "CACtrlFieldForAcctAssgmtDistr": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ContrAcctgAcctAssgmtDistrCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Distribution Status",
+     "@Common.QuickInfo": "Control Field for Account Assignment Distributions"
+    },
+    "CAUpdateMethodForFundsMgmt": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "FM Type",
+     "@Common.Heading": "FM",
+     "@Common.QuickInfo": "Update Method for FM - FI-CA Integration",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FMTYP_KK"
+    },
+    "OriginalFinancialMgmtArea": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Original FM area",
+     "@Common.Heading": "ORFM",
+     "@Common.QuickInfo": "Original FM Area for FM Account Assignment",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=ORIGFIKRS_KK"
+    },
+    "OriglYearForFinMgmtAcctAssgmt": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.IsDigitSequence": true,
+     "@Common.Label": "Original Year",
+     "@Common.QuickInfo": "Original Year for FM Account Assignment",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=FM_START_OF_CHAIN"
+    },
+    "EarmarkedFundsDocument": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Earmarked Funds",
+     "@Common.Heading": "Earm. Fnds",
+     "@Common.QuickInfo": "Document Number for Earmarked Funds",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=KBLNR"
+    },
+    "_DocHeader": {
+     "type": "cds.Association",
+     "target": "OP_CADOCUMENTMANAGE_0001.DocumentHeader",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_DocHeader",
+        "CADocumentNumber"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "CADocumentNumber"
+       ]
+      }
+     ]
+    }
+   },
+   "@Common.Label": "Document General Ledger Item",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_DocHeader"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "CAAmountInLocalCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAAmountInTransactionCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAAmountInSecondCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CAAmountInThirdCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxBaseAmountInLocalCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxBaseAmount"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CANonDeductibleTxAmtInDocCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CANonDeductibleTxAmtInLoclCrcy"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxPortionInLocalCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "CATaxPortionInTransCurrency"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  }
+ }
+}
