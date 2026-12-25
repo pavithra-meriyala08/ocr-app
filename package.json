@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
+    "@cap-js/hana": "^3",
     "@sap-cloud-sdk/connectivity": "^4",
     "@sap-cloud-sdk/http-client": "^4",
     "@sap-cloud-sdk/odata-v4": "^4.10.0",
     "@sap-cloud-sdk/resilience": "^4",
-    "@sap/cds": "^10.2.3"
+    "@sap/cds": "^10.2.3",
+    "@sap/xssec": "^4"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^3",
+    "@sap/cds-dk": "^10",
+    "@sap/dev-cap-tools": "^1.31.0",
     "cds-plugin-ui5": "^0.17.0",
     "dotenv": "^18.0.10"
   },
@@ -30,6 +34,10 @@
       "OP_CADOCUMENTMANAGE_0001": {
         "kind": "odata",
         "model": "srv/external/OP_CADOCUMENTMANAGE_0001"
+      },
+      "destinations": true,
+      "[production]": {
+        "auth": "xsuaa"
       }
     }
   }
